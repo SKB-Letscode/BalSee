@@ -1,0 +1,18 @@
+{
+  "folders": [
+    {
+      "name": "Balsee_Website",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "window.title": "${dirty}Balsee_Website${separator}${activeEditorShort}",
+    "files.exclude": {
+      "**/.next": true
+    },
+    "search.exclude": {
+      "**/.next": true,
+      "**/node_modules": true
+    }
+  }
+}

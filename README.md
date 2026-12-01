@@ -4,6 +4,10 @@ Balsee is a shop for unisex harem pants, with men's and women's cuts and the top
 
 The public site does not take payment. A reserve stores a name, phone, city, and the pieces. The studio calls to confirm cloth and payment.
 
+## Open in the IDE
+
+Open `Balsee_Website.code-workspace` with Cursor or VS Code (**File → Open Workspace from File**). The window and the sidebar folder are named **Balsee_Website**. From there you can edit the shop and keep going.
+
 ## Run locally
 
 ```bash
