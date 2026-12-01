@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Menu } from "lucide-react";
+import { BrandMark } from "@/components/brand-mark";
 import { SearchBox } from "@/components/search-box";
 import { useBag } from "@/components/bag-provider";
 import { Button } from "@/components/ui/button";
@@ -23,8 +24,8 @@ export function SiteHeader() {
         Reserve a piece. We confirm by phone. No charge on this site.
       </div>
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-3 px-4 py-3">
-        <Link href="/" className="font-display order-1 text-[1.7rem] leading-none tracking-tight">
-          Balsee
+        <Link href="/" className="order-1 shrink-0" aria-label="BalSee home">
+          <BrandMark variant="wordmark" priority imageClassName="h-9 sm:h-11" />
         </Link>
         <div className="order-2 ml-auto flex items-center gap-2 md:order-4 md:ml-0">
           <Link href="/bag" className="text-sm tracking-wide">
@@ -38,7 +39,8 @@ export function SiteHeader() {
             </SheetTrigger>
             <SheetContent side="left">
               <SheetHeader>
-                <SheetTitle className="font-display text-2xl">Balsee</SheetTitle>
+                <SheetTitle className="sr-only">BalSee</SheetTitle>
+                <BrandMark variant="wordmark" imageClassName="h-12" />
               </SheetHeader>
               <nav className="flex flex-col gap-4 px-4 text-lg">
                 {links.map((link) => (

@@ -2,12 +2,13 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useBag } from "@/components/bag-provider";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogDescription,
+  DialogFooter,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
@@ -15,26 +16,15 @@ import {
 import { SIZE_GUIDE, SWATCHES, type Product } from "@/lib/wardrobe";
 
 export function AddToBag({ product }: { product: Product }) {
-  const { add } = useBag();
   const [size, setSize] = useState(product.sizes.includes("M") ? "M" : product.sizes[0]);
-  const [message, setMessage] = useState("");
+  const [noticeOpen, setNoticeOpen] = useState(false);
 
   return (
     <form
       className="mt-8"
       onSubmit={(event) => {
         event.preventDefault();
-        add({
-          productId: product.id,
-          slug: product.slug,
-          name: product.name,
-          priceInr: product.priceInr,
-          size,
-          motif: product.motif,
-          kind: product.kind,
-          silhouette: product.silhouette,
-        });
-        setMessage(`${product.name} in ${size} is in the bag.`);
+        setNoticeOpen(true);
       }}
     >
       <div className="flex items-center justify-between gap-3">
@@ -101,7 +91,23 @@ export function AddToBag({ product }: { product: Product }) {
           Go to bag
         </Link>
       </div>
-      {message ? <p className="mt-4 text-sm">{message}</p> : null}
+      <Dialog open={noticeOpen} onOpenChange={setNoticeOpen}>
+        <DialogContent
+          overlayClassName="bg-black/45 supports-backdrop-filter:backdrop-blur-sm"
+          className="rounded-none bg-background shadow-2xl sm:max-w-md"
+        >
+          <DialogHeader>
+            <p className="text-[11px] tracking-[0.18em] uppercase">Under construction</p>
+            <DialogTitle className="font-display text-3xl">The bag is not open yet.</DialogTitle>
+            <DialogDescription className="text-base leading-7">
+              {product.name} stays on the floor for now. Browse the drop, and reserving a piece will be here when the shop is ready.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter className="rounded-none bg-transparent">
+            <DialogClose render={<Button className="h-12 rounded-none px-6" />}>Keep browsing</DialogClose>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </form>
   );
 }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandMark } from "@/components/brand-mark";
 import { PANT_CUTS, TOP_CUTS } from "@/lib/wardrobe";
 
 export function SiteFooter() {
@@ -6,8 +7,10 @@ export function SiteFooter() {
     <footer className="mt-20 border-t border-border">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <p className="font-display text-3xl">Balsee</p>
-          <p className="mt-3 max-w-xs text-sm leading-6 text-muted-foreground">
+          <Link href="/" aria-label="BalSee home" className="inline-flex">
+            <BrandMark variant="lockup" imageClassName="h-36" />
+          </Link>
+          <p className="mt-4 max-w-xs text-sm leading-6 text-muted-foreground">
             Unisex harem pants, and the tops that belong with them. Cut for men, women, and everybody in between.
           </p>
         </div>
