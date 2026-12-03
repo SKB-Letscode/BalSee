@@ -174,21 +174,25 @@ If the Amplify URL is the new build and a custom domain still shows the previous
 
 ## Session handoff
 
-Written 1 December 2026, to pick up on 2 December 2026.
+Written 3 December 2026, to pick up the next time the shop is opened.
+
+The Design section above still describes an earlier homepage: a wordmark in the header, and no model photographs. This handoff is the current picture.
 
 What is done:
 
-- The BalSee Comfies logo is in the header, the mobile menu, the homepage, the footer, and the browser icon.
-- The homepage explains the cut for yoga, stillness, and the day after, with the house illustrations.
-- Add to bag shows an under-construction notice and does not put a piece in the bag.
-- The app is on Amplify production, and both `balsee.com` and `www.balsee.com` answer over HTTPS.
+- GitHub `main` is commit `5bad553` on https://github.com/SKB-Letscode/BalSee. That commit is the couture mark, the photo collage, the homepage copy, the mobile layout, and this publish guide.
+- Amplify production deployment `ubhl7q8wm7` is the live site. It includes the collage and the centered mobile logo. https://balsee.amplify.app, https://balsee.com, and https://www.balsee.com all answer that environment. A later GitHub push does not publish; follow [Publish manually](#publish-manually).
+- The mark is `public/brand/balsee-couture.png`. It is the homepage emblem, the footer, and `src/app/icon.png`. The header and the mobile menu are the text link **BalSee**. `public/brand/balsee-wordmark-menu.png` is unused. The old `balsee-logo.jpg`, `balsee-wordmark.jpg`, and `src/app/icon.svg` are gone.
+- The homepage hero is a random collage of three photos from `public/home/slide-01.jpg` through `slide-08.jpg` (`src/components/home-collage.tsx`). One is large, one leans out from behind it, and one sits in front at the bottom. On a phone the frame is `aspect-[4/5]` so the bottom photo stays with the other two. From `sm` up the frame is `700px` tall. The house `Look` drawings remain below the hero.
+- Homepage copy treats the harem as the modern ease of a panchakacham: a low seat, a full thigh, a soft waist, and a cuff, for hatha, yin, restorative work, and the walk home. Headings stay on one line. On a phone the emblem is centered; from `lg` it lines up with the headline.
+- Add to bag is still paused. Choosing a size opens an under-construction notice and does not put the piece in the bag.
+- Production still has no `DATABASE_URL` and no `STUDIO_KEY`. The live catalog is the sample drop in memory. The public studio stays locked.
 
-What to do next:
+How to continue:
 
-1. Lift the add-to-bag pause in `src/components/add-to-bag.tsx` when reserving should work. The previous behavior called `useBag().add` and confirmed the size in a short message.
-2. Decide on a real database. Until `DATABASE_URL` is set in Amplify, studio publishes and reserves disappear when the server process restarts. An Amplify Postgres integration, or any Postgres URL plus a `STUDIO_KEY` of at least 12 characters, is the path.
-3. Set `STUDIO_KEY` in the Amplify production environment before using `/studio` on the public site. Keep it out of git.
-4. Publish again with the steps in [Publish manually](#publish-manually). GitHub `main` does not auto-deploy this app. A deploy uploads the local folder.
-5. Replace the account-root AWS login with an IAM user that can deploy Amplify and read the app.
-
-Local dev server, when it was last started in this session, was `npm run dev` on port 3000. The passphrase used then was only for that local process and is not stored in the repo.
+1. Local shop: from `c:\Work\Balsee`, `npm install` if `node_modules` is missing, then `npm run dev`. The dev server in this session was http://localhost:3000. A `STUDIO_KEY` of at least 12 characters is only for that process. The one used here, `local-studio-dev`, was not stored.
+2. Publish from this PC with [Publish manually](#publish-manually). AWS CLI version 2 is at `%LOCALAPPDATA%\awscliv2\Amazon\AWSCLIV2\aws.exe` because the system CLI is version 1 and the MSI install is blocked. Sign in with `aws login --profile balsee --region ap-south-1`. That profile is the account root of `237301619295`. The session expires, so sign in again if `aws sts get-caller-identity --profile balsee` fails. Deploy with `--env production`.
+3. Lift the add-to-bag pause in `src/components/add-to-bag.tsx` when reserving should work. The previous behavior called `useBag().add` and confirmed the size in a short message.
+4. Decide on a real database before studio edits or reserves need to survive a restart. Set `DATABASE_URL` and a `STUDIO_KEY` of at least 12 characters in the Amplify production environment. Keep both out of git.
+5. Replace the account-root login with an IAM user that can deploy this Amplify app.
+6. Bring the Design section at the top of this file in line with the current header, emblem, and photo collage when the docs are next edited.
