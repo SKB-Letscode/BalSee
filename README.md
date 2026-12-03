@@ -56,9 +56,19 @@ Open the shop at the address printed by the dev server. The studio is at `/studi
 
 Open `Balsee_Website.code-workspace` with Cursor or VS Code (**File → Open Workspace from File**) if you want the window named **Balsee_Website**.
 
-## Public site
+## How this application is deployed on AWS
 
-The shop is deployed with Amplify Gen 3 in AWS account `237301619295`, region `ap-south-1` (Mumbai). The app name is `balsee`. Build settings are in `amplify.jsonc`. The adapter is `@aws-amplifygen3/adapter-nextjs`, and the build output is `.amplify`.
+The live shop is an [AWS Amplify Gen 3](https://docs.aws.amazon.com/amplify/latest/userguide/deploy-with-ai-agents.html) app. Amplify hosts the Next.js server. It is not a static export, and it is not deployed by pushing a git branch.
+
+| | |
+| --- | --- |
+| AWS account | `237301619295` |
+| Region | `ap-south-1` (Mumbai) |
+| Amplify app name | `balsee` |
+| Environment | `production` |
+| Build settings | `amplify.jsonc` in the repo root |
+
+A publish uploads the files in this folder from the machine you are on. Amplify then builds that upload in its own build environment and swaps the result onto the production environment. `https://balsee.com` and `https://www.balsee.com` are custom domains on that same app, so they start serving the new build with the Amplify URL. A normal publish does not change DNS.
 
 | Name | Where it serves |
 | --- | --- |
@@ -66,17 +76,101 @@ The shop is deployed with Amplify Gen 3 in AWS account `237301619295`, region `a
 | https://www.balsee.com | Production |
 | https://balsee.com | Production |
 
-DNS is at Namecheap (`dns1.registrar-servers.com` and `dns2.registrar-servers.com`), managed manually, not in Route 53. The records that attach the names are an A record on `@` to `3.173.11.126`, a CNAME on `www` to `balsee.amplify.app`, plus the certificate and ownership records Amplify printed when the domains were added. Do not delete the `_amplify-challenge` TXT records or the ACM validation CNAMEs.
+What Amplify runs, from `amplify.jsonc`:
 
-Production has no `DATABASE_URL` and no `STUDIO_KEY`. The live catalog is the sample drop in memory, and the studio on the public site stays locked. A new deploy reloads that sample drop.
+1. `npm ci` installs dependencies from `package-lock.json`.
+2. `npx @aws-amplifygen3/adapter-nextjs` builds the Next.js app into `.amplify`.
+3. Amplify deploys that `.amplify` output.
 
-Deploy the current working tree again with:
+The upload leaves out `node_modules`, the `.amplify` folder, and anything matched by `.gitignore`. That includes `.env` files, so a local `STUDIO_KEY` or `DATABASE_URL` is not sent to AWS by putting it in `.env`. Production currently has neither variable set in Amplify. The live catalog is the sample drop, loaded into memory from `migrations/001_init.sql` when the server process starts. The public studio stays locked. A new deploy starts a new process, so that in-memory catalog loads again from the sample drop.
 
-```bash
+GitHub `main` does not deploy this app. Saving a commit, or pushing it, does not publish the site. The files on disk at the moment you run the deploy command are what get uploaded, including changes that are not committed yet.
+
+DNS for the custom domains is at Namecheap (`dns1.registrar-servers.com` and `dns2.registrar-servers.com`), managed manually, not in Route 53. The records that attach the names are an A record on `@` to `3.173.11.126`, a CNAME on `www` to `balsee.amplify.app`, plus the certificate and ownership records Amplify printed when the domains were added. Leave the `_amplify-challenge` TXT records and the ACM validation CNAMEs in place. You do not touch these records to publish a code change.
+
+The deploy login on this PC is the AWS CLI profile `balsee`. It signs in as the account root of `237301619295`. An IAM user that can deploy this Amplify app is safer for later sessions. The system AWS CLI on this PC is version 1, which does not include `aws amplifygen3`. Publishing uses AWS CLI version 2.
+
+## Publish manually
+
+Do this from the repo root, `c:\Work\Balsee`, after the local change looks right. Each step is run in PowerShell. The same flags work in bash if `aws` is CLI version 2 and it is already the `aws` on your `PATH`.
+
+### 1. Confirm AWS CLI version 2
+
+```powershell
+aws --version
+```
+
+The first line must start with `aws-cli/2`. If the command is missing, or the version starts with `aws-cli/1`, install [AWS CLI version 2 for Windows](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) and open a new terminal.
+
+On this PC the system installer is blocked by policy, so CLI version 2 lives at:
+
+```text
+%LOCALAPPDATA%\awscliv2\Amazon\AWSCLIV2\aws.exe
+```
+
+If `aws --version` still prints version 1, call that `aws.exe` by its full path in every command below instead of `aws`.
+
+### 2. Sign in to the account that owns the shop
+
+The default AWS profile on this PC already has an access key, and `aws login` will not replace it. Sign in on the `balsee` profile, in Mumbai:
+
+```powershell
+aws configure set region ap-south-1 --profile balsee
+aws login --profile balsee --region ap-south-1
+```
+
+A browser opens. Sign in to AWS account `237301619295`. When the CLI prints `Updated profile balsee`, the sign-in is finished.
+
+If the browser cannot open on this machine, run the same login with `--remote`, open the printed URL on another device, and paste the code it shows back into the terminal.
+
+Check that the session is the right account:
+
+```powershell
+aws sts get-caller-identity --profile balsee --region ap-south-1
+```
+
+`Account` must be `237301619295`. If this command says it cannot find credentials, run the login again. Console sign-in expires, and a later publish needs a fresh `aws login`.
+
+### 3. Publish the current folder to production
+
+```powershell
+$env:AWS_PROFILE = "balsee"
+$env:AWS_REGION = "ap-south-1"
 aws amplifygen3 deploy --app balsee --env production --yes --region ap-south-1
 ```
 
-This machine signs in with `aws login --region ap-south-1`. The login used for the first deploy was the account root. A narrower IAM user is safer for the next session.
+`--env production` is required. Without it, the command deploys to the separate `preview` environment and does not update `balsee.com`.
+
+Stay in the terminal until it finishes. A successful run prints, in order:
+
+- `Deploying to App "balsee"`
+- `Files uploaded`
+- `DeploymentID … created in Environment production!`
+- `Visit: https://balsee.amplify.app`
+- `Built`, then `Deployed`, then `Deployment succeeded`
+- `https://balsee.amplify.app answers 200`
+
+The build usually takes under a minute. The `Monitor` URL in the output opens that deployment in the Amplify console:
+
+```text
+https://ap-south-1.console.aws.amazon.com/amplifygen3/apps/balsee/deployments/production/<deployment-id>
+```
+
+### 4. Check the live site
+
+Open https://balsee.amplify.app and hard-refresh. Then open https://balsee.com and https://www.balsee.com. All three serve the production environment you just deployed.
+
+If the Amplify URL is the new build and a custom domain still shows the previous one, wait a short time and refresh again. The domains are attached to this app. A publish does not require a Namecheap change.
+
+### When something fails
+
+| What you see | What to do |
+| --- | --- |
+| `aws: error: argument command: Invalid choice` and the command was `amplifygen3` | The shell is using AWS CLI version 1. Use the version 2 executable from step 1. |
+| `Profile 'default' is already configured with Access Key credentials` | Sign in with `--profile balsee`, as in step 2. |
+| `No Windows console found` during login | Set the region first with `aws configure set region ap-south-1 --profile balsee`, then run login again. |
+| `Unable to locate credentials` or `InvalidClientTokenId` | The `balsee` session expired. Run step 2 again. |
+| The command deploys, but the public site did not change | Confirm the output says `Environment production` and `Deployment succeeded`. A `preview` deployment does not update `balsee.com`. |
 
 ## Session handoff
 
@@ -94,7 +188,7 @@ What to do next:
 1. Lift the add-to-bag pause in `src/components/add-to-bag.tsx` when reserving should work. The previous behavior called `useBag().add` and confirmed the size in a short message.
 2. Decide on a real database. Until `DATABASE_URL` is set in Amplify, studio publishes and reserves disappear when the server process restarts. An Amplify Postgres integration, or any Postgres URL plus a `STUDIO_KEY` of at least 12 characters, is the path.
 3. Set `STUDIO_KEY` in the Amplify production environment before using `/studio` on the public site. Keep it out of git.
-4. Redeploy after those changes with the command above. GitHub `main` does not auto-deploy this app today. A deploy uploads the local tree.
+4. Publish again with the steps in [Publish manually](#publish-manually). GitHub `main` does not auto-deploy this app. A deploy uploads the local folder.
 5. Replace the account-root AWS login with an IAM user that can deploy Amplify and read the app.
 
 Local dev server, when it was last started in this session, was `npm run dev` on port 3000. The passphrase used then was only for that local process and is not stored in the repo.

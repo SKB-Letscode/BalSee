@@ -24,8 +24,8 @@ export function ProductCard({ product }: { product: Product }) {
       <p className="mt-3 text-[11px] tracking-[0.16em] text-muted-foreground uppercase">
         {audienceLabel(product.audience)} · {kindLabel(product.kind)}
       </p>
-      <div className="mt-1 flex items-baseline justify-between gap-3">
-        <h3 className="font-display text-xl leading-tight">{product.name}</h3>
+      <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-3">
+        <h3 className="font-display text-base leading-tight whitespace-nowrap min-[420px]:text-lg sm:text-xl">{product.name}</h3>
         <p className="text-sm tabular-nums">{formatInr(product.priceInr)}</p>
       </div>
       <p className="mt-1 text-sm text-muted-foreground">

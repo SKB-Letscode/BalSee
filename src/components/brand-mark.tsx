@@ -3,14 +3,14 @@ import { cn } from "@/lib/utils";
 
 const art = {
   lockup: {
-    src: "/brand/balsee-logo.jpg",
-    width: 691,
-    height: 634,
+    src: "/brand/balsee-couture.png",
+    width: 880,
+    height: 880,
   },
   wordmark: {
-    src: "/brand/balsee-wordmark.jpg",
-    width: 731,
-    height: 248,
+    src: "/brand/balsee-wordmark-menu.png",
+    width: 784,
+    height: 345,
   },
 } as const;
 
@@ -29,19 +29,20 @@ export function BrandMark({
   return (
     <span
       className={cn(
-        "inline-flex overflow-hidden bg-[#070707] ring-1 ring-[#e2c58a]/80",
+        "inline-flex overflow-hidden bg-[#070707]",
         variant === "lockup"
-          ? "p-1.5 shadow-[0_28px_60px_-32px_rgba(36,20,6,0.8)]"
-          : "px-1.5 py-1 shadow-[0_12px_28px_-18px_rgba(36,20,6,0.85)]",
+          ? "shadow-[0_28px_60px_-32px_rgba(36,20,6,0.8)]"
+          : "shadow-[0_12px_28px_-18px_rgba(36,20,6,0.85)]",
         className,
       )}
     >
       <Image
         src={image.src}
-        alt="BalSee Comfies"
+        alt="BalSee Couture"
         width={image.width}
         height={image.height}
         priority={priority}
+        quality={95}
         className={cn("block h-auto w-auto max-w-none", imageClassName)}
       />
     </span>
