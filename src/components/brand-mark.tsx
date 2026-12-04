@@ -3,9 +3,9 @@ import { cn } from "@/lib/utils";
 
 const art = {
   lockup: {
-    src: "/brand/balsee-couture.png",
-    width: 880,
-    height: 880,
+    src: "/brand/balsee-couture.jpg",
+    width: 1024,
+    height: 682,
   },
   wordmark: {
     src: "/brand/balsee-wordmark-menu.png",
@@ -29,10 +29,10 @@ export function BrandMark({
   return (
     <span
       className={cn(
-        "inline-flex overflow-hidden bg-[#070707]",
+        "inline-flex overflow-hidden",
         variant === "lockup"
-          ? "shadow-[0_28px_60px_-32px_rgba(36,20,6,0.8)]"
-          : "shadow-[0_12px_28px_-18px_rgba(36,20,6,0.85)]",
+          ? "bg-transparent"
+          : "bg-[#070707] shadow-[0_12px_28px_-18px_rgba(36,20,6,0.85)]",
         className,
       )}
     >

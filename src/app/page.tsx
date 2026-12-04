@@ -49,12 +49,8 @@ export default function HomePage() {
     <div>
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 lg:grid-cols-2 lg:py-16">
         <div className="@container">
-          <div className="relative mx-auto w-fit lg:mx-0">
-            <div
-              aria-hidden
-              className="pointer-events-none absolute -inset-x-10 -inset-y-8 bg-[radial-gradient(ellipse_at_center,rgba(198,146,62,0.34),transparent_68%)]"
-            />
-            <BrandMark variant="lockup" priority imageClassName="h-64 sm:h-72" />
+          <div className="relative mx-auto w-full max-w-md lg:mx-0">
+            <BrandMark variant="lockup" priority className="block w-full" imageClassName="h-auto w-full" />
           </div>
           <p className="mt-8 text-[11px] tracking-[0.22em] uppercase">The old seat, cut for now</p>
           <h1 className="font-display mt-4 text-[clamp(1.25rem,6.2cqw,2.25rem)] leading-tight whitespace-nowrap">

@@ -8,7 +8,7 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <Link href="/" aria-label="BalSee home" className="inline-flex">
-            <BrandMark variant="lockup" imageClassName="h-36" />
+            <BrandMark variant="lockup" className="block w-full max-w-xs" imageClassName="h-auto w-full" />
           </Link>
           <p className="mt-4 max-w-xs text-sm leading-6 text-muted-foreground">
             Unisex harem pants, and the tops that belong with them. Cut for men, women, and everybody in between.

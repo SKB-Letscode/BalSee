@@ -4,17 +4,17 @@ BalSee is a shop for unisex harem pants, with men's and women's cuts and the top
 
 The public site does not take payment. A reserve stores a name, a phone number, a city, and the pieces. The studio calls to confirm cloth and payment.
 
-The brand on the mark is **BalSee Comfies**. The wordmark is gold on black.
+The mark is **BalSee Couture**: two figures in harem pants, the script name, and the line “Custom Harem Pants.” It is burgundy and gold on a warm ground.
 
 ## Design
 
-The site is an editorial shop, not an activewear store. The page is warm cream, the type is Fraunces for headlines and Outfit for text, and the buttons are sharp-cornered. Product pictures are line drawings (`Look`) on cloth motifs: dune, olive, indigo, clay, saffron, ivory, monsoon, and brass. There are no photographs of models.
+The site is an editorial shop, not an activewear store. The page is warm cream, the type is Fraunces for headlines and Outfit for text, and the buttons are sharp-cornered. Product pictures below the hero are line drawings (`Look`) on cloth motifs: dune, olive, indigo, clay, saffron, ivory, monsoon, and brass. The homepage hero is a collage of model photographs.
 
-The logo is the supplied gold-on-black mark. Empty black and the corner sparkle were cropped away. It appears in three places:
+The logo is `public/brand/balsee-couture.jpg` (1024×682). It appears in three places:
 
-- Header and mobile menu: the **BalSee Comfies** wordmark, framed by a gold hairline, linking home.
-- Homepage and footer: the full emblem, the monogram with the red harem and the name.
-- Browser tab: `src/app/icon.png`.
+- Header and mobile menu: the text link **BalSee**. The full lockup is too wide for the bar.
+- Homepage and footer: the full lockup, sized to the column.
+- Browser tab: `src/app/icon.png`, the same lockup fitted inside a square.
 
 The homepage leads with comfort. A harem here means a low seat, a full thigh, and a gathered ankle. That gives the hip room in a cross-legged seat, a squat, or pigeon, leaves the belly free for breath, and keeps the hem off the foot. Cotton, linen, khadi, and viscose are presented as cloth that lets air through. The copy is specific about where the cut shines: hatha, yin, restorative work, and a long sit. A fast series or a long inversion is happier in something fitted. A line on the page recalls the Yoga Sutras: a seat should be steady and comfortable. The pant is there to leave the person alone.
 
@@ -174,15 +174,13 @@ If the Amplify URL is the new build and a custom domain still shows the previous
 
 ## Session handoff
 
-Written 3 December 2026, to pick up the next time the shop is opened.
-
-The Design section above still describes an earlier homepage: a wordmark in the header, and no model photographs. This handoff is the current picture.
+Written 4 December 2026, to pick up the next time the shop is opened.
 
 What is done:
 
-- GitHub `main` is commit `5bad553` on https://github.com/SKB-Letscode/BalSee. That commit is the couture mark, the photo collage, the homepage copy, the mobile layout, and this publish guide.
-- Amplify production deployment `ubhl7q8wm7` is the live site. It includes the collage and the centered mobile logo. https://balsee.amplify.app, https://balsee.com, and https://www.balsee.com all answer that environment. A later GitHub push does not publish; follow [Publish manually](#publish-manually).
-- The mark is `public/brand/balsee-couture.png`. It is the homepage emblem, the footer, and `src/app/icon.png`. The header and the mobile menu are the text link **BalSee**. `public/brand/balsee-wordmark-menu.png` is unused. The old `balsee-logo.jpg`, `balsee-wordmark.jpg`, and `src/app/icon.svg` are gone.
+- GitHub `main` through `5a014df` on https://github.com/SKB-Letscode/BalSee has the photo collage, the homepage copy, the mobile layout, and the Amplify publish guide. The couple lockup is the change after that.
+- Amplify production deployment `ubhl7q8wm7` is still the live site. It shows the earlier gold emblem, not the couple lockup. https://balsee.amplify.app, https://balsee.com, and https://www.balsee.com answer that environment until the next publish. Follow [Publish manually](#publish-manually). A GitHub push does not publish.
+- The lockup is `public/brand/balsee-couture.jpg`. It is the homepage emblem, the footer, and the source of `src/app/icon.png`. The header and the mobile menu stay the text link **BalSee**. `public/brand/balsee-couture.png` is the previous gold emblem and is no longer used. `public/brand/balsee-wordmark-menu.png` is unused.
 - The homepage hero is a random collage of three photos from `public/home/slide-01.jpg` through `slide-08.jpg` (`src/components/home-collage.tsx`). One is large, one leans out from behind it, and one sits in front at the bottom. On a phone the frame is `aspect-[4/5]` so the bottom photo stays with the other two. From `sm` up the frame is `700px` tall. The house `Look` drawings remain below the hero.
 - Homepage copy treats the harem as the modern ease of a panchakacham: a low seat, a full thigh, a soft waist, and a cuff, for hatha, yin, restorative work, and the walk home. Headings stay on one line. On a phone the emblem is centered; from `lg` it lines up with the headline.
 - Add to bag is still paused. Choosing a size opens an under-construction notice and does not put the piece in the bag.
@@ -195,4 +193,4 @@ How to continue:
 3. Lift the add-to-bag pause in `src/components/add-to-bag.tsx` when reserving should work. The previous behavior called `useBag().add` and confirmed the size in a short message.
 4. Decide on a real database before studio edits or reserves need to survive a restart. Set `DATABASE_URL` and a `STUDIO_KEY` of at least 12 characters in the Amplify production environment. Keep both out of git.
 5. Replace the account-root login with an IAM user that can deploy this Amplify app.
-6. Bring the Design section at the top of this file in line with the current header, emblem, and photo collage when the docs are next edited.
+6. Publish when the couple lockup should replace the gold emblem on `balsee.com`. The local shop at http://localhost:3000 already shows the new mark when `npm run dev` is running.
