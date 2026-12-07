@@ -4,13 +4,13 @@ BalSee is a shop for unisex harem pants, with men's and women's cuts and the top
 
 The public site does not take payment. A reserve stores a name, a phone number, a city, and the pieces. The studio calls to confirm cloth and payment.
 
-The mark is **BalSee Couture**: two figures in harem pants, the script name, and the line “Custom Harem Pants.” It is burgundy and gold on a warm ground.
+The mark is **BalSee Couture**: two figures in harem pants, the script name, and the line “Custom Harem Pants.” It is burgundy and gold on the same cream as the page.
 
 ## Design
 
 The site is an editorial shop, not an activewear store. The page is warm cream, the type is Fraunces for headlines and Outfit for text, and the buttons are sharp-cornered. Product pictures below the hero are line drawings (`Look`) on cloth motifs: dune, olive, indigo, clay, saffron, ivory, monsoon, and brass. The homepage hero is a collage of model photographs.
 
-The logo is `public/brand/balsee-couture.jpg` (1024×682). It appears in three places:
+The logo is `public/brand/balsee-lockup.png` (1024×682). Its field is the page background, `#F6F3EB`, so the rectangle does not show on the cream page. The original artwork remains `public/brand/balsee-couture.jpg`. It appears in three places:
 
 - Header and mobile menu: the text link **BalSee**. The full lockup is too wide for the bar.
 - Homepage and footer: the full lockup, sized to the column.
@@ -174,13 +174,13 @@ If the Amplify URL is the new build and a custom domain still shows the previous
 
 ## Session handoff
 
-Written 4 December 2026, to pick up the next time the shop is opened.
+Written 7 December 2026, to pick up the next time the shop is opened.
 
 What is done:
 
-- GitHub `main` through `5a014df` on https://github.com/SKB-Letscode/BalSee has the photo collage, the homepage copy, the mobile layout, and the Amplify publish guide. The couple lockup is the change after that.
-- Amplify production deployment `ubhl7q8wm7` is still the live site. It shows the earlier gold emblem, not the couple lockup. https://balsee.amplify.app, https://balsee.com, and https://www.balsee.com answer that environment until the next publish. Follow [Publish manually](#publish-manually). A GitHub push does not publish.
-- The lockup is `public/brand/balsee-couture.jpg`. It is the homepage emblem, the footer, and the source of `src/app/icon.png`. The header and the mobile menu stay the text link **BalSee**. `public/brand/balsee-couture.png` is the previous gold emblem and is no longer used. `public/brand/balsee-wordmark-menu.png` is unused.
+- Local `main` is ahead of GitHub. `5a014df` is the last commit on https://github.com/SKB-Letscode/BalSee. Later local commits add the couple lockup and then paint its field to the page cream. A GitHub push has not been made for those commits. A GitHub push does not publish the site.
+- Amplify production is being published from this PC with the matched lockup. Until that deployment succeeds, https://balsee.amplify.app, https://balsee.com, and https://www.balsee.com still serve `ubhl7q8wm7`, which shows the earlier gold emblem. Follow [Publish manually](#publish-manually).
+- The lockup is `public/brand/balsee-lockup.png`. The field is `#F6F3EB`, the page background, and the image is served without optimization so that color stays exact. It is the homepage emblem, the footer, and the source of `src/app/icon.png`. The header and the mobile menu stay the text link **BalSee**. `public/brand/balsee-couture.jpg` is the original artwork. `public/brand/balsee-couture.png` is the previous gold emblem and is no longer used. `public/brand/balsee-wordmark-menu.png` is unused.
 - The homepage hero is a random collage of three photos from `public/home/slide-01.jpg` through `slide-08.jpg` (`src/components/home-collage.tsx`). One is large, one leans out from behind it, and one sits in front at the bottom. On a phone the frame is `aspect-[4/5]` so the bottom photo stays with the other two. From `sm` up the frame is `700px` tall. The house `Look` drawings remain below the hero.
 - Homepage copy treats the harem as the modern ease of a panchakacham: a low seat, a full thigh, a soft waist, and a cuff, for hatha, yin, restorative work, and the walk home. Headings stay on one line. On a phone the emblem is centered; from `lg` it lines up with the headline.
 - Add to bag is still paused. Choosing a size opens an under-construction notice and does not put the piece in the bag.
@@ -193,4 +193,4 @@ How to continue:
 3. Lift the add-to-bag pause in `src/components/add-to-bag.tsx` when reserving should work. The previous behavior called `useBag().add` and confirmed the size in a short message.
 4. Decide on a real database before studio edits or reserves need to survive a restart. Set `DATABASE_URL` and a `STUDIO_KEY` of at least 12 characters in the Amplify production environment. Keep both out of git.
 5. Replace the account-root login with an IAM user that can deploy this Amplify app.
-6. Publish when the couple lockup should replace the gold emblem on `balsee.com`. The local shop at http://localhost:3000 already shows the new mark when `npm run dev` is running.
+6. The local shop at http://localhost:3000 shows the couple lockup on the page cream when `npm run dev` is running. Production should show the same mark once the 7 December publish has succeeded.

@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 const art = {
   lockup: {
-    src: "/brand/balsee-couture.jpg",
+    src: "/brand/balsee-lockup.png",
     width: 1024,
     height: 682,
   },
@@ -43,6 +43,7 @@ export function BrandMark({
         height={image.height}
         priority={priority}
         quality={95}
+        unoptimized={variant === "lockup"}
         className={cn("block h-auto w-auto max-w-none", imageClassName)}
       />
     </span>
