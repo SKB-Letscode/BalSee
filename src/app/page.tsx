@@ -106,7 +106,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-secondary">
+      {/* <section className="bg-secondary">
         <div className="@container mx-auto max-w-6xl px-4 py-16">
           <p className="text-[11px] tracking-[0.22em] uppercase">Why this cut</p>
           <h2 className="font-display mt-3 text-[clamp(0.8rem,4.6cqw,2.25rem)] leading-tight whitespace-nowrap">
@@ -135,9 +135,9 @@ export default function HomePage() {
             Best for hatha, yin, restorative work, and a long sit. Then you leave in the same pant.
           </p>
         </div>
-      </section>
+      </section> */}
 
-      <section className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-16 lg:grid-cols-2">
+      {/* <section className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-16 lg:grid-cols-2">
         <Look
           motif="olive"
           kind="harem-pants"
@@ -157,9 +157,9 @@ export default function HomePage() {
             Shop the drop crotch
           </Link>
         </div>
-      </section>
+      </section> */}
 
-      <section className="mx-auto grid max-w-6xl items-center gap-8 px-4 pb-16 lg:grid-cols-2">
+      {/* <section className="mx-auto grid max-w-6xl items-center gap-8 px-4 pb-16 lg:grid-cols-2">
         <Look
           motif="ivory"
           kind="harem-pants"
@@ -179,9 +179,9 @@ export default function HomePage() {
             Shop the unisex harem
           </Link>
         </div>
-      </section>
+      </section> */}
 
-      <section className="mx-auto max-w-6xl px-4 py-14">
+      {/* <section className="mx-auto max-w-6xl px-4 py-14">
         <div className="flex items-end justify-between gap-4">
           <div>
             <h2 className="font-display text-3xl">The cuts</h2>
@@ -201,13 +201,13 @@ export default function HomePage() {
             </Link>
           ))}
         </div>
-      </section>
+      </section> */}
 
       <Suspense fallback={<GridFallback title="In the edit" />}>
         <Drop />
       </Suspense>
 
-      <section className="mx-auto grid max-w-6xl gap-px bg-border px-4 py-4 sm:grid-cols-3">
+      {/* <section className="mx-auto grid max-w-6xl gap-px bg-border px-4 py-4 sm:grid-cols-3">
         {[
           ["The cut", "The ease of a panchakacham, cut as a pant. Volume where the body bends. A cuff where the cloth should stay."],
           ["The cloth", "Handloom cotton, khadi, stonewashed linen, viscose, and cupro. Cloth that takes heat and lets air through."],
@@ -218,7 +218,7 @@ export default function HomePage() {
             <p className="mt-3 text-sm leading-6 text-muted-foreground">{copy}</p>
           </article>
         ))}
-      </section>
+      </section> */}
     </div>
   );
 }
