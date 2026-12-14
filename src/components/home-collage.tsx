@@ -1,6 +1,5 @@
 import { connection } from "next/server";
 import Image from "next/image";
-import { cn } from "@/lib/utils";
 
 const photos = [
   {
@@ -37,19 +36,6 @@ const photos = [
   },
 ] as const;
 
-const layouts = [
-  [
-    "left-[4%] top-[12%] z-20 w-[68%] -rotate-2",
-    "right-[0%] top-[0%] z-10 w-[48%] rotate-6",
-    "right-[6%] bottom-[0%] z-30 w-[44%] rotate-2",
-  ],
-  [
-    "right-[4%] top-[12%] z-20 w-[68%] rotate-2",
-    "left-[-4%] top-[0%] z-10 w-[48%] -rotate-6",
-    "left-[6%] bottom-[0%] z-30 w-[44%] -rotate-2",
-  ],
-] as const;
-
 function shuffle<T>(items: readonly T[]): T[] {
   const copy = [...items];
   for (let index = copy.length - 1; index > 0; index -= 1) {
@@ -59,37 +45,64 @@ function shuffle<T>(items: readonly T[]): T[] {
   return copy;
 }
 
+function Frame({
+  photo,
+  className,
+  priority = false,
+  sizes,
+}: {
+  photo: (typeof photos)[number];
+  className: string;
+  priority?: boolean;
+  sizes: string;
+}) {
+  return (
+    <figure className={className}>
+      <Image
+        src={photo.src}
+        alt={photo.alt}
+        fill
+        sizes={sizes}
+        priority={priority}
+        className="object-cover object-[center_32%]"
+      />
+    </figure>
+  );
+}
+
 export async function HomeCollage() {
   await connection();
-  const chosen = shuffle(photos).slice(0, 3);
-  const places = layouts[Math.floor(Math.random() * layouts.length)];
+  const [lead, left, right] = shuffle(photos);
 
   return (
-    <div className="relative mx-auto aspect-[4/5] w-full max-w-2xl sm:aspect-auto sm:h-[700px]">
-      {chosen.map((photo, index) => (
-        <figure
-          key={photo.src}
-          className={cn(
-            "absolute bg-background p-2 shadow-[0_22px_40px_-28px_rgba(36,20,6,0.85)] ring-1 ring-foreground/15",
-            places[index],
-          )}
-        >
-          <div className="relative aspect-[3/4]">
-            <Image
-              src={photo.src}
-              alt={photo.alt}
-              fill
-              sizes="(min-width: 1024px) 26rem, 80vw"
-              priority={index === 0}
-              className="object-cover"
-            />
-          </div>
-        </figure>
-      ))}
+    <div className="mx-auto w-full max-w-xl">
+      <div className="grid grid-cols-2 gap-2 sm:h-[640px] sm:grid-cols-[1.55fr_1fr] sm:grid-rows-2 sm:gap-3">
+        <Frame
+          photo={lead}
+          priority
+          sizes="(min-width: 1024px) 24rem, 90vw"
+          className="relative col-span-2 aspect-[3/4] overflow-hidden sm:col-span-1 sm:row-span-2 sm:aspect-auto sm:h-full sm:min-h-0"
+        />
+        <Frame
+          photo={left}
+          sizes="(min-width: 640px) 16rem, 45vw"
+          className="relative aspect-[3/4] overflow-hidden sm:aspect-auto sm:h-full sm:min-h-0"
+        />
+        <Frame
+          photo={right}
+          sizes="(min-width: 640px) 16rem, 45vw"
+          className="relative aspect-[3/4] overflow-hidden sm:aspect-auto sm:h-full sm:min-h-0"
+        />
+      </div>
+      <p className="mt-3 text-[11px] tracking-[0.22em] uppercase">Worn · the same pant, out the door</p>
     </div>
   );
 }
 
 export function HomeCollageFallback() {
-  return <div className="mx-auto aspect-[4/5] w-full max-w-2xl sm:aspect-auto sm:h-[700px]" />;
+  return (
+    <div className="mx-auto w-full max-w-xl">
+      <div className="aspect-[3/4] w-full sm:h-[640px] sm:aspect-auto" />
+    </div>
+  );
 }
