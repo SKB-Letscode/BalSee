@@ -1,40 +1,62 @@
 import { connection } from "next/server";
 import Image from "next/image";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 const photos = [
   {
     src: "/home/slide-01.jpg",
     alt: "Red and black check harem pants with a black hoodie, seated on a street bollard",
+    width: 683,
+    height: 1024,
   },
   {
     src: "/home/slide-02.jpg",
     alt: "Red and black check harem pants with a black hoodie, standing with hands in the pockets",
+    width: 683,
+    height: 1024,
   },
   {
     src: "/home/slide-03.jpg",
     alt: "Green paisley harem pants with a printed shirt, seated on the pavement",
+    width: 683,
+    height: 1024,
   },
   {
     src: "/home/slide-04.jpg",
     alt: "Red and black check harem pants with the hood up, standing against a painted wall",
+    width: 683,
+    height: 1024,
   },
   {
     src: "/home/slide-05.jpg",
     alt: "Red and black check harem pants, seated low on the street",
+    width: 1024,
+    height: 683,
   },
   {
     src: "/home/slide-06.jpg",
     alt: "Green paisley harem pants with a printed overshirt, standing on the pavement",
+    width: 683,
+    height: 1024,
   },
   {
     src: "/home/slide-07.jpg",
     alt: "Red and black check harem pants in a wide seat between street bollards",
+    width: 683,
+    height: 1024,
   },
   {
     src: "/home/slide-08.jpg",
     alt: "Red and black check harem pants, reclining on stone steps",
+    width: 1024,
+    height: 683,
   },
 ] as const;
+
+type Photo = (typeof photos)[number];
 
 function shuffle<T>(items: readonly T[]): T[] {
   const copy = [...items];
@@ -45,64 +67,82 @@ function shuffle<T>(items: readonly T[]): T[] {
   return copy;
 }
 
+const stage = "flex h-[calc(100svh-19rem)] w-full items-center justify-center sm:h-[calc(100svh-15.25rem)]";
+
 function Frame({
   photo,
   className,
   priority = false,
   sizes,
+  align = "center",
+  children,
 }: {
-  photo: (typeof photos)[number];
-  className: string;
+  photo: Photo;
+  className?: string;
   priority?: boolean;
   sizes: string;
+  align?: "center" | "bottom";
+  children?: ReactNode;
 }) {
   return (
-    <figure className={className}>
+    <figure className={cn("relative h-full min-h-0 w-full overflow-hidden", className)}>
       <Image
         src={photo.src}
         alt={photo.alt}
         fill
         sizes={sizes}
         priority={priority}
-        className="object-cover object-[center_32%]"
+        className={align === "bottom" ? "object-contain object-bottom" : "object-contain object-center"}
       />
+      {children}
     </figure>
+  );
+}
+
+function HeroCopy() {
+  return (
+    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent p-4 text-white sm:p-6">
+      <p className="text-[11px] tracking-[0.22em] uppercase">The old seat, cut for now</p>
+      <h1 className="font-display mt-2 max-w-xl text-[clamp(1.5rem,3vw,2.8rem)] leading-none">Room to sit. Room to breathe.</h1>
+      <p className="mt-3 hidden max-w-md text-sm leading-6 sm:block">
+        A low seat, a full thigh, a soft waist, and a cuff at the ankle. Sit, fold, stand, and wear it out the door.
+      </p>
+      <div className="mt-4 flex flex-wrap gap-3 sm:mt-6">
+        <Link href="/shop?kind=harem-pants" className={cn(buttonVariants({ size: "lg" }), "h-12 rounded-none px-6")}>
+          Shop harem pants
+        </Link>
+        <Link
+          href="/shop?kind=top"
+          className={cn(buttonVariants({ size: "lg" }), "h-12 rounded-none border-white bg-transparent px-6 text-white hover:bg-white/15 hover:text-white")}
+        >
+          Shop light tops
+        </Link>
+      </div>
+    </div>
   );
 }
 
 export async function HomeCollage() {
   await connection();
-  const [lead, left, right] = shuffle(photos);
+  const portraits = shuffle(photos.filter((photo) => photo.height > photo.width)).slice(0, 2);
+  const landscapes = shuffle(photos.filter((photo) => photo.width > photo.height));
+  const [left, right] = portraits;
+  const [upper, lower] = landscapes;
 
   return (
-    <div className="mx-auto w-full max-w-xl">
-      <div className="grid grid-cols-2 gap-2 sm:h-[640px] sm:grid-cols-[1.55fr_1fr] sm:grid-rows-2 sm:gap-3">
-        <Frame
-          photo={lead}
-          priority
-          sizes="(min-width: 1024px) 24rem, 90vw"
-          className="relative col-span-2 aspect-[3/4] overflow-hidden sm:col-span-1 sm:row-span-2 sm:aspect-auto sm:h-full sm:min-h-0"
-        />
-        <Frame
-          photo={left}
-          sizes="(min-width: 640px) 16rem, 45vw"
-          className="relative aspect-[3/4] overflow-hidden sm:aspect-auto sm:h-full sm:min-h-0"
-        />
-        <Frame
-          photo={right}
-          sizes="(min-width: 640px) 16rem, 45vw"
-          className="relative aspect-[3/4] overflow-hidden sm:aspect-auto sm:h-full sm:min-h-0"
-        />
+    <div className={stage}>
+      <div className="grid aspect-[25/12] w-[min(100%,calc((100svh-19rem)*25/12))] grid-cols-[8fr_9fr_8fr] grid-rows-2 gap-1 sm:w-[min(100%,calc((100svh-15.25rem)*25/12))]">
+        <Frame photo={left} priority align="bottom" sizes="(min-width: 640px) 32vw, 32vw" className="col-start-1 row-span-2 row-start-1">
+          <HeroCopy />
+        </Frame>
+        <Frame photo={upper} sizes="(min-width: 640px) 36vw, 36vw" className="col-start-2 row-start-1" />
+        <Frame photo={lower} sizes="(min-width: 640px) 36vw, 36vw" className="col-start-2 row-start-2" />
+        <Frame photo={right} sizes="(min-width: 640px) 32vw, 32vw" className="col-start-3 row-span-2 row-start-1" />
       </div>
-      <p className="mt-3 text-[11px] tracking-[0.22em] uppercase">Worn · the same pant, out the door</p>
     </div>
   );
 }
 
 export function HomeCollageFallback() {
-  return (
-    <div className="mx-auto w-full max-w-xl">
-      <div className="aspect-[3/4] w-full sm:h-[640px] sm:aspect-auto" />
-    </div>
-  );
+  return <div className={stage} />;
 }

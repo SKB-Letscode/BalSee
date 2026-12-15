@@ -32,7 +32,10 @@ export function SearchBox() {
     function onKey(event: KeyboardEvent) {
       if (event.key === "/" && !(event.target instanceof HTMLInputElement) && !(event.target instanceof HTMLTextAreaElement)) {
         event.preventDefault();
-        document.getElementById("balsee-search")?.focus();
+        const visible = [...document.querySelectorAll<HTMLInputElement>("[data-balsee-search]")].find(
+          (field) => field.getClientRects().length > 0,
+        );
+        visible?.focus();
       }
     }
     window.addEventListener("keydown", onKey);
@@ -42,7 +45,7 @@ export function SearchBox() {
   const matches = useMemo(() => (products ? searchProducts(products, query).slice(0, 6) : []), [products, query]);
 
   return (
-    <div className="relative">
+    <div className="relative w-full">
       <form
         action="/shop"
         onSubmit={(event) => {
@@ -53,7 +56,7 @@ export function SearchBox() {
         }}
       >
         <Input
-          id="balsee-search"
+          data-balsee-search=""
           name="q"
           value={query}
           placeholder="Search cuts, cloth, tops"

@@ -1,15 +1,11 @@
 import { connection } from "next/server";
 import Link from "next/link";
 import { Suspense } from "react";
-import { BrandMark } from "@/components/brand-mark";
 import { HomeCollage, HomeCollageFallback } from "@/components/home-collage";
 import { Look } from "@/components/look";
 import { ProductCard } from "@/components/product-card";
-import { buttonVariants } from "@/components/ui/button";
 import { listPublished } from "@/lib/products";
 import { PANT_CUTS, type Product } from "@/lib/wardrobe";
-import { cn } from "@/lib/utils";
-
 const motifs = ["dune", "olive", "indigo", "clay", "saffron", "ivory"] as const;
 
 const reasons = [
@@ -47,27 +43,7 @@ export const metadata = {
 export default function HomePage() {
   return (
     <div>
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 lg:grid-cols-2 lg:py-16">
-        <div className="@container">
-          <div className="relative mx-auto w-full max-w-md lg:mx-0">
-            <BrandMark variant="lockup" priority className="block w-full" imageClassName="h-auto w-full" />
-          </div>
-          <p className="mt-8 text-[11px] tracking-[0.22em] uppercase">The old seat, cut for now</p>
-          <h1 className="font-display mt-4 text-[clamp(1.25rem,6.2cqw,2.25rem)] leading-tight whitespace-nowrap">
-            Room to sit. Room to breathe.
-          </h1>
-          <p className="mt-6 max-w-md text-lg leading-8">
-            The panchakacham was worn by saints and yoga gurus because a long seat needs cloth that does not pull. A BalSee harem keeps that ease: a low seat, a full thigh, a soft waist, and a cuff at the ankle. Sit, fold, stand, and wear it out the door.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/shop?kind=harem-pants" className={cn(buttonVariants({ size: "lg" }), "h-12 rounded-none px-6")}>
-              Shop harem pants
-            </Link>
-            <Link href="/shop?kind=top" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-12 rounded-none px-6")}>
-              Shop light tops
-            </Link>
-          </div>
-        </div>
+      <section>
         <Suspense fallback={<HomeCollageFallback />}>
           <HomeCollage />
         </Suspense>
