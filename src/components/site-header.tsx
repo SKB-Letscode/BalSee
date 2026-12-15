@@ -26,37 +26,40 @@ export function SiteHeader() {
   const { count } = useBag();
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/92 backdrop-blur-md">
-      <div className="border-b border-border px-4 py-2 text-center text-[11px] tracking-[0.18em] uppercase">
-        Reserve a piece. We confirm by phone. No charge on this site.
+      <div className="flex items-center gap-3 border-b border-border px-4 py-1.5 sm:px-6">
+        <Sheet>
+          <SheetTrigger render={<Button variant="outline" size="icon" aria-label="Open menu" className="shrink-0" />}>
+            <Menu />
+          </SheetTrigger>
+          <SheetContent side="left">
+            <SheetHeader>
+              <SheetTitle>
+                <Link href="/" aria-label="BalSee home">
+                  <BrandMark className="block w-32" imageClassName="h-auto w-full" />
+                </Link>
+              </SheetTitle>
+            </SheetHeader>
+            <nav className="flex flex-col gap-4 px-4 text-lg">
+              {links.map((link) => (
+                <Link key={link.href} href={link.href}>
+                  {link.label}
+                </Link>
+              ))}
+              <Link href="/studio">Studio</Link>
+            </nav>
+          </SheetContent>
+        </Sheet>
+        <p className="min-w-0 flex-1 text-center text-[11px] tracking-[0.14em] uppercase sm:tracking-[0.18em]">
+          Reserve a piece. We confirm by phone. No charge on this site.
+        </p>
+        <span className="size-8 shrink-0" aria-hidden />
       </div>
-      <div className="flex items-start gap-3 px-4 pt-3 sm:px-6">
-        <Link href="/" aria-label="BalSee home" className="block h-36 shrink-0 overflow-hidden sm:h-40">
+      <div className="flex items-center gap-3 px-4 pt-3 sm:px-6 lg:items-start">
+        <Link href="/" aria-label="BalSee home" className="block h-16 shrink-0 overflow-hidden sm:h-28 lg:h-40">
           <BrandMark priority className="block h-[112%] w-auto" imageClassName="h-full w-auto" />
         </Link>
         <div className="flex min-w-0 flex-1 flex-col gap-4 pt-1">
-          <div className="flex min-w-0 items-start gap-3">
-          <Sheet>
-            <SheetTrigger render={<Button variant="outline" size="icon" aria-label="Open menu" />}>
-              <Menu />
-            </SheetTrigger>
-            <SheetContent side="left">
-              <SheetHeader>
-                <SheetTitle>
-                  <Link href="/" aria-label="BalSee home">
-                    <BrandMark className="block w-32" imageClassName="h-auto w-full" />
-                  </Link>
-                </SheetTitle>
-              </SheetHeader>
-              <nav className="flex flex-col gap-4 px-4 text-lg">
-                {links.map((link) => (
-                  <Link key={link.href} href={link.href}>
-                    {link.label}
-                  </Link>
-                ))}
-                <Link href="/studio">Studio</Link>
-              </nav>
-            </SheetContent>
-          </Sheet>
+          <div className="flex min-w-0 items-center gap-2 lg:items-start lg:gap-3">
           <div className="hidden min-w-0 flex-1 md:block">
             <SearchBox />
           </div>
@@ -74,7 +77,10 @@ export function SiteHeader() {
               </Link>
             ))}
           </div>
-          <div className="flex shrink-0 items-center gap-1.5">
+          <p className="min-w-0 flex-1 text-balance text-center font-display text-xs leading-tight sm:text-lg md:hidden">
+            Sale — up to 60% off
+          </p>
+          <div className="flex shrink-0 items-center gap-0.5 lg:gap-1.5">
           <Sheet>
             <SheetTrigger render={<Button variant="ghost" size="icon" aria-label="Notifications" className="size-10" />}>
               <Bell className="size-5" />
@@ -119,9 +125,10 @@ export function SiteHeader() {
           </Sheet>
           </div>
           </div>
-          <p className="pr-10 text-center font-display text-3xl leading-none sm:pr-32 sm:text-5xl">Sale — up to 60% off</p>
+          <p className="hidden text-center font-display text-4xl leading-none lg:block xl:pr-32 xl:text-5xl">Sale — up to 60% off</p>
         </div>
       </div>
+      <p className="hidden px-4 py-4 text-center font-display text-2xl leading-tight md:block lg:hidden">Sale — up to 60% off</p>
       <nav className="flex gap-6 overflow-x-auto border-t border-border px-4 py-3 text-sm sm:justify-evenly sm:px-8">
         {links.map((link) => (
           <Link key={link.href} href={link.href} className="shrink-0 hover:underline">

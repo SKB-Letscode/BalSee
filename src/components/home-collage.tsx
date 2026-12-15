@@ -67,7 +67,7 @@ function shuffle<T>(items: readonly T[]): T[] {
   return copy;
 }
 
-const stage = "flex h-[calc(100svh-19rem)] w-full items-center justify-center sm:h-[calc(100svh-15.25rem)]";
+const stage = "h-[calc(100svh-15.25rem)] w-full items-center justify-center";
 
 function Frame({
   photo,
@@ -108,12 +108,12 @@ function HeroCopy() {
         A low seat, a full thigh, a soft waist, and a cuff at the ankle. Sit, fold, stand, and wear it out the door.
       </p>
       <div className="mt-4 flex flex-wrap gap-3 sm:mt-6">
-        <Link href="/shop?kind=harem-pants" className={cn(buttonVariants({ size: "lg" }), "h-12 rounded-none px-6")}>
+        <Link href="/shop?kind=harem-pants" className={cn(buttonVariants({ size: "lg" }), "h-11 rounded-none px-4 text-sm sm:h-12 sm:px-6 sm:text-base")}>
           Shop harem pants
         </Link>
         <Link
           href="/shop?kind=top"
-          className={cn(buttonVariants({ size: "lg" }), "h-12 rounded-none border-white bg-transparent px-6 text-white hover:bg-white/15 hover:text-white")}
+          className={cn(buttonVariants({ size: "lg" }), "h-11 rounded-none border-white bg-transparent px-4 text-sm text-white hover:bg-white/15 hover:text-white sm:h-12 sm:px-6 sm:text-base")}
         >
           Shop light tops
         </Link>
@@ -130,19 +130,34 @@ export async function HomeCollage() {
   const [upper, lower] = landscapes;
 
   return (
-    <div className={stage}>
-      <div className="grid aspect-[25/12] w-[min(100%,calc((100svh-19rem)*25/12))] grid-cols-[8fr_9fr_8fr] grid-rows-2 gap-1 sm:w-[min(100%,calc((100svh-15.25rem)*25/12))]">
-        <Frame photo={left} priority align="bottom" sizes="(min-width: 640px) 32vw, 32vw" className="col-start-1 row-span-2 row-start-1">
+    <>
+      <div className="grid grid-cols-2 gap-1 lg:hidden">
+        <Frame photo={left} priority align="bottom" sizes="100vw" className="col-span-2 aspect-[2/3]">
           <HeroCopy />
         </Frame>
-        <Frame photo={upper} sizes="(min-width: 640px) 36vw, 36vw" className="col-start-2 row-start-1" />
-        <Frame photo={lower} sizes="(min-width: 640px) 36vw, 36vw" className="col-start-2 row-start-2" />
-        <Frame photo={right} sizes="(min-width: 640px) 32vw, 32vw" className="col-start-3 row-span-2 row-start-1" />
+        <Frame photo={upper} sizes="50vw" className="aspect-[3/2]" />
+        <Frame photo={lower} sizes="50vw" className="aspect-[3/2]" />
+        <Frame photo={right} sizes="100vw" className="col-span-2 aspect-[2/3]" />
       </div>
-    </div>
+      <div className={cn(stage, "hidden lg:flex")}>
+        <div className="grid aspect-[25/12] w-[min(100%,calc((100svh-15.25rem)*25/12))] grid-cols-[8fr_9fr_8fr] grid-rows-2 gap-1">
+          <Frame photo={left} priority align="bottom" sizes="32vw" className="col-start-1 row-span-2 row-start-1">
+            <HeroCopy />
+          </Frame>
+          <Frame photo={upper} sizes="36vw" className="col-start-2 row-start-1" />
+          <Frame photo={lower} sizes="36vw" className="col-start-2 row-start-2" />
+          <Frame photo={right} sizes="32vw" className="col-start-3 row-span-2 row-start-1" />
+        </div>
+      </div>
+    </>
   );
 }
 
 export function HomeCollageFallback() {
-  return <div className={stage} />;
+  return (
+    <>
+      <div className="aspect-[2/3] w-full lg:hidden" />
+      <div className={cn(stage, "hidden lg:flex")} />
+    </>
+  );
 }
